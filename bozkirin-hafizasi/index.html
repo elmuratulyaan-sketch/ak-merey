@@ -338,7 +338,7 @@ function build(){S.forEach((s,i)=>{const d=document.createElement('section');d.c
  fit();const m=/^#s(\d+)$/.exec(location.hash);cur=-1;go(m?(+m[1]-1):0);
  const ld=document.getElementById('load');ld.style.opacity=0;setTimeout(()=>ld.remove(),900);
 }
-fetch('data3d.json').then(r=>r.json()).then(d=>{S=d;build()}).catch(()=>{document.getElementById('load').textContent='Yüklenemedi – sayfayı yenileyin.'});
+fetch('data3d.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{S=d;build()}).catch(()=>{document.getElementById('load').textContent='Yüklenemedi – sayfayı yenileyin.'});
 addEventListener('hashchange',()=>{const m=/^#s(\d+)$/.exec(location.hash);if(m&&+m[1]-1!==cur)go(+m[1]-1)});
 }
 </script>
