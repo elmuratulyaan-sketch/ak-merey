@@ -620,7 +620,7 @@ music.addEventListener('pause',()=>$('#song').classList.remove('on'));
 
 /* ---------- greeting ---------- */
 (function(){ const h=new Date().getHours();
-  $('#hello').textContent = h<5?'Почему не спишь, полуночница? 🌙' : h<12?'Доброе утро, солнышко ☀️' : h<17?'Добрый день, моя хорошая 🌷' : h<22?'Добрый вечер, котёнок 🌆' : 'Пора баиньки, принцесса 🌙'; })();
+  $('#hello').textContent = h<5?'Почему не спишь, полуночница? 🌙' : h<12?'Доброе утро, солнышко ☀️' : h<17?'Добрый день, моя хорошая 🌷' : h<22?'Добрый вечер, жанымкам 🌆' : 'Пора баиньки, принцесса 🌙'; })();
 
 /* ---------- door ---------- */
 $('#enter').onclick=()=>{ ac(); chime(); songPlay(); const d=$('#door'); d.classList.add('open','gone'); setTimeout(()=>{ d.remove(); document.body.classList.remove('locked'); },1700); };
@@ -697,7 +697,7 @@ let cups=store('water_'+today)||0;
 $('#drops').innerHTML=Array.from({length:8},()=>'<b></b>').join('');
 function drawWater(){ $('#water').style.height=Math.min(cups,8)/8*100+'%'; $$('#drops b').forEach((b,i)=>b.classList.toggle('on',i<cups)); }
 const WATER_MSG=['Первый пошёл! Горжусь 💧','Два! Организм уже говорит спасибо','Три — ты прям на правильном пути','Половина! Микробы нервничают','Пять! Ты лучше любого врача','Шесть стаканов. Я впечатлён','Семь! Ещё чуть-чуть','Восемь! Норма выполнена. Ты чемпионка 🏆'];
-$('#drink').onclick=e=>{ cups++; store('water_'+today,cups); drawWater(); blip(500,.25,'sine',.1,500); floaty(e.clientX,e.clientY,'💧'); toast(cups<=8?WATER_MSG[cups-1]:'Ещё стаканчик! Ты прям водяной котик 🐱💧'); if(cups===8) confetti(); };
+$('#drink').onclick=e=>{ cups++; store('water_'+today,cups); drawWater(); blip(500,.25,'sine',.1,500); floaty(e.clientX,e.clientY,'💧'); toast(cups<=8?WATER_MSG[cups-1]:'Ещё стаканчик! Умница, жанымкам 💧'); if(cups===8) confetti(); };
 $('#undrink').onclick=()=>{ cups=Math.max(0,cups-1); store('water_'+today,cups); drawWater(); };
 drawWater();
 
