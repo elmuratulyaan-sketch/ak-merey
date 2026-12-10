@@ -292,6 +292,67 @@ section{padding:70px 18px;max-width:1100px;margin:0 auto}
 #song.on .eq i:nth-child(2){animation-delay:-.3s}#song.on .eq i:nth-child(3){animation-delay:-.55s}
 @keyframes eq{50%{height:16px}}
 
+/* cinema */
+.cinema{position:relative;max-width:900px;margin:0 auto;padding:34px 22px 96px;border-radius:30px;overflow:hidden;perspective:1200px;
+  background:radial-gradient(ellipse at 50% -10%,#6a2d5e,#2a1438 55%,#160b22);box-shadow:0 24px 60px rgba(60,20,60,.35)}
+.bulbs{position:absolute;top:10px;left:24px;right:24px;display:flex;justify-content:space-between}
+.bulbs i{width:8px;height:8px;border-radius:50%;background:#ffe28a;box-shadow:0 0 10px #ffd04a;animation:bulb 1.6s ease-in-out infinite}
+.bulbs i:nth-child(even){animation-delay:-.8s}
+@keyframes bulb{50%{opacity:.35;box-shadow:none}}
+.screenBox{position:relative;aspect-ratio:16/9;border-radius:14px;background:#0d0818;transform:rotateX(5deg);transform-origin:50% 100%;overflow:hidden;
+  box-shadow:0 0 0 6px #2b1838,0 0 70px rgba(255,159,181,.35)}
+#ytWrap,#spWrap{position:absolute;inset:0}
+#ytWrap iframe,#spWrap iframe{width:100%;height:100%;border:0;display:block}
+#spWrap{display:none;background:#181818}
+.idle{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#ffd6e3;font-family:'Caveat';font-size:clamp(24px,4vw,34px);padding:20px;z-index:1}
+.curtain{position:absolute;top:0;bottom:0;width:51%;z-index:4;pointer-events:none;transition:transform 1.8s cubic-bezier(.7,0,.2,1);
+  background:repeating-linear-gradient(90deg,#c4153a 0 14px,#8a0e24 14px 26px,#b3122e 26px 40px);box-shadow:inset 0 -40px 50px rgba(0,0,0,.45)}
+.curtain.l{left:0;transform-origin:left center}.curtain.r{right:0;transform-origin:right center}
+.cinema.open .curtain.l{transform:scaleX(.08)}.cinema.open .curtain.r{transform:scaleX(.08)}
+.valance{position:absolute;top:0;left:0;right:0;height:22px;z-index:5;background:radial-gradient(circle at 50% 0,#d81f3f 70%,transparent 71%) 0 0/40px 44px repeat-x;filter:drop-shadow(0 4px 4px rgba(0,0,0,.4))}
+.seats{position:absolute;left:0;right:0;bottom:-14px;display:flex;justify-content:center;gap:10px;pointer-events:none}
+.seat{width:72px;height:66px;border-radius:24px 24px 8px 8px;background:linear-gradient(#6a2d55,#30142a);box-shadow:inset 0 5px 0 rgba(255,255,255,.08);position:relative}
+.seat.us::after{content:attr(data-n);position:absolute;top:10px;left:50%;transform:translateX(-50%);font-size:24px;animation:bob 2.4s ease-in-out infinite}
+.reacts{position:absolute;right:14px;bottom:56px;display:flex;flex-direction:column;gap:6px;z-index:6}
+.reacts button{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.12);font-size:18px;transition:transform .15s}
+.reacts button:active{transform:scale(.85)}
+.rf{position:absolute;bottom:6%;font-size:34px;z-index:5;pointer-events:none;animation:rf 2.6s ease-out forwards}
+@keyframes rf{to{transform:translate(var(--dx),-260px) scale(1.4);opacity:0}}
+.count{position:absolute;inset:0;z-index:7;display:grid;place-items:center;font-family:'Caveat';font-size:120px;color:#fff;text-shadow:0 0 30px #ff8fab;pointer-events:none}
+.count span{animation:cnt 1s ease-out forwards}
+@keyframes cnt{from{transform:scale(2.2);opacity:0}30%{opacity:1}to{transform:scale(.8);opacity:0}}
+.kctl{max-width:900px;margin:18px auto 0;padding:20px;display:grid;gap:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center}
+.row input{flex:1 1 220px;min-width:0;padding:13px 16px;border-radius:16px;border:2px solid #ffd0dc;font-family:inherit;font-size:15px;color:var(--ink);background:#fff}
+.kstatus{text-align:center;font-size:14px;color:var(--ink-soft);min-height:20px}
+.kcode{font-family:'Caveat';font-size:46px;color:var(--rose);letter-spacing:6px}
+.mvTabs{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:34px 0 20px}
+.movies{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px}
+.mv{overflow:hidden;display:flex;flex-direction:column}
+.mv .cov{height:120px;display:grid;place-items:center;font-size:58px;position:relative;transform-style:preserve-3d}
+.mv .cov span{transform:translateZ(30px);filter:drop-shadow(0 8px 10px rgba(0,0,0,.2));transition:transform .4s}
+.mv:hover .cov span{transform:translateZ(40px) scale(1.12) rotate(-6deg)}
+.mv .yr{position:absolute;right:10px;top:10px;font-size:11px;font-weight:700;background:rgba(255,255,255,.8);padding:4px 8px;border-radius:99px;color:var(--ink)}
+.mv .seen{position:absolute;left:10px;top:10px;font-size:11px;font-weight:700;background:#8ed6a8;color:#fff;padding:4px 8px;border-radius:99px;display:none}
+.mv.isSeen .seen{display:block}
+.mv .bd{padding:14px 14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.mv h4{font-size:15px;line-height:1.3}
+.mv p{font-size:13px;color:var(--ink-soft);line-height:1.5;flex:1}
+.mv .acts{display:flex;gap:6px;flex-wrap:wrap}
+.mv .acts a,.mv .acts button{font-size:12px;font-weight:700;padding:8px 10px;border-radius:12px;background:#fff0f4;color:var(--rose);text-decoration:none}
+.picker{perspective:900px;display:grid;place-items:center;margin:8px 0 26px}
+.pickCard{min-width:min(420px,90vw);min-height:110px;padding:20px;border-radius:22px;background:linear-gradient(135deg,#ffd0dc,#e6dcff);box-shadow:var(--shadow);text-align:center;
+  display:grid;place-items:center;font-family:'Caveat';font-size:34px;color:var(--rose);transition:transform .12s}
+.pickCard.flip{transform:rotateX(90deg)}
+.pods{display:grid;gap:12px;max-width:700px;margin:16px auto 0}
+.pod{display:flex;align-items:center;gap:12px;padding:12px 14px}
+.pod .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:linear-gradient(135deg,#ffd0dc,#e6dcff);flex:0 0 46px}
+.pod .nm{flex:1;min-width:0}
+.pod .nm b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pod .nm small{font-size:12px;color:var(--ink-soft)}
+.pod button,.pod a{font-size:13px;font-weight:700;padding:9px 12px;border-radius:12px;background:#fff0f4;color:var(--rose);text-decoration:none}
+.empty{text-align:center;color:var(--ink-soft);font-size:14px;padding:16px}
+
 @media (max-width:720px){
   .rx{grid-template-columns:1fr}
   .doc{max-width:260px;margin:0 auto}
@@ -384,6 +445,40 @@ section{padding:70px 18px;max-width:1100px;margin:0 auto}
       <p>Покрути кубик пальцем. На каждой грани — причина поскорее поправиться и снова пойти гулять.</p></div>
     <div class="cubeStage reveal" id="cubeStage"><div class="cube" id="cube"></div></div>
     <div class="cubeCap">тяни, чтобы повернуть</div>
+  </section>
+
+  <!-- CINEMA -->
+  <section id="kino">
+    <div class="title reveal"><div class="kick">кинозал на двоих</div><h2>Смотрим вместе</h2>
+      <p>Вставь ссылку с YouTube — и шторы раскроются. Нажми «Смотреть вместе», и я буду смотреть с тобой с другого телефона: пауза, перемотка и реакции — у нас обоих одновременно.</p></div>
+    <div class="cinema reveal" id="cinema">
+      <div class="bulbs" id="bulbs"></div>
+      <div class="screenBox" id="screen">
+        <div class="idle" id="idle">Вставь ссылку или выбери что-нибудь ниже 🍿</div>
+        <div id="ytWrap"><div id="yt"></div></div>
+        <div id="spWrap"></div>
+        <div class="curtain l"></div><div class="curtain r"></div><div class="valance"></div>
+        <div class="count" id="count"></div>
+      </div>
+      <div class="reacts" id="reacts"></div>
+      <div class="seats"><div class="seat"></div><div class="seat us" data-n="🙋‍♀️"></div><div class="seat us" data-n="🙋‍♂️"></div><div class="seat"></div></div>
+    </div>
+    <div class="kctl card reveal">
+      <div class="row"><input id="kUrl" placeholder="Ссылка на YouTube или Spotify (фильм, мультик, подкаст, клип)" autocomplete="off"><button class="btn small" id="kPlay">▶ Включить</button></div>
+      <div class="row"><button class="btn small soft" id="kHost">💞 Смотреть вместе: создать комнату</button><input id="kCode" inputmode="numeric" maxlength="4" placeholder="код комнаты" style="flex:0 1 130px;text-align:center"><button class="btn small soft" id="kJoin">Войти</button><button class="btn small soft" id="kCount" title="Для Кинопоиска и других сайтов: нажмите Play одновременно">⏱ Отсчёт 3-2-1</button></div>
+      <div class="kstatus" id="kStatus"></div>
+    </div>
+
+    <div class="mvTabs" id="mvTabs">
+      <button class="tab on" data-l="cartoons">🧸 Мультики</button><button class="tab" data-l="films">🎬 Фильмы</button><button class="tab" data-l="pods">🎧 Твои подкасты</button>
+    </div>
+    <div id="mvPick" class="picker"><div class="pickCard" id="pickCard">Не можешь выбрать? Жми 🎲</div><br><button class="btn small" id="pickBtn">🎲 Что посмотрим?</button></div>
+    <div class="movies" id="movies"></div>
+    <div id="podsBox" style="display:none">
+      <div class="kctl card"><div class="row"><input id="pName" placeholder="Название (например, любимый выпуск)"><input id="pUrl" placeholder="Ссылка: YouTube, Spotify, Apple, Яндекс…"><button class="btn small" id="pAdd">+ Добавить</button></div>
+        <div class="kstatus">Добавляй свои любимые подкасты — они сохранятся здесь. YouTube и Spotify играют прямо в кинозале.</div></div>
+      <div class="pods" id="pods"></div>
+    </div>
   </section>
 
   <!-- ACTIVITIES -->
@@ -783,6 +878,147 @@ $('#bNext').onclick=()=>turn(1); $('#bPrev').onclick=()=>turn(-1); drawBook();
 const COMPL=['Ты красивая даже с красным носиком','С тобой даже болеть как-то уютнее (но давай не будем)','Твоя улыбка лечит лучше любого сиропа','Я горжусь тобой: ты так стойко держишься','Ты — моё любимое «доброе утро»','Помнишь платье в театре? Я до сих пор не отошёл','Ты делаешь мир мягче. Даже когда чихаешь','Если бы можно было, я бы забрал твою простуду себе','Ты не одна. Никогда. Я всегда на связи','Твой смех — мой любимый звук на свете','Ты заслуживаешь самого тёплого пледа во Вселенной','Скоро снова будешь звенеть, как твоя розовая гитара'];
 let complI=-1;
 $('#complBtn').onclick=e=>{ ac(); let n; do n=Math.floor(Math.random()*COMPL.length); while(n===complI); complI=n; $('#compl').innerHTML=`<span>${COMPL[n]}</span>`; blip(1000,.12,'sine',.06,300); floaty(e.clientX,e.clientY,'💊'); };
+
+/* ---------- cinema ---------- */
+$('#bulbs').innerHTML='<i></i>'.repeat(14);
+const K={yt:null,ready:false,queued:null,cur:null,kind:null,peer:null,conn:null,host:false,sup:0};
+function ytId(u){ u=(u||'').trim(); try{ const x=new URL(u);
+    if(x.hostname.endsWith('youtu.be')) return x.pathname.slice(1).split('/')[0]||null;
+    if(x.hostname.includes('youtube.com')){ if(x.searchParams.get('v')) return x.searchParams.get('v'); const m=x.pathname.match(/\/(embed|shorts|live)\/([\w-]{11})/); if(m) return m[2]; } }catch(e){}
+  return /^[\w-]{11}$/.test(u)?u:null; }
+function spotEmbed(u){ try{ const x=new URL((u||'').trim()); if(x.hostname==='open.spotify.com'){ const m=x.pathname.match(/\/(episode|show|track|playlist|album)\/(\w+)/); if(m) return `https://open.spotify.com/embed/${m[1]}/${m[2]}`; } }catch(e){} return null; }
+function kStatus(t){ $('#kStatus').textContent=t; }
+function loadYTApi(){ if(window.YT&&YT.Player){ makeYT(); return; } if(loadYTApi.started) return; loadYTApi.started=true;
+  window.onYouTubeIframeAPIReady=makeYT; const s=document.createElement('script'); s.src='https://www.youtube.com/iframe_api'; document.head.appendChild(s); }
+function makeYT(){ if(K.yt) return; const q=K.queued;
+  K.yt=new YT.Player('yt',{width:'100%',height:'100%',videoId:q?q.id:undefined,playerVars:{rel:0,playsinline:1,modestbranding:1,start:q?Math.floor(q.time||0):0,autoplay:q&&q.play?1:0},
+    events:{onReady:()=>{ K.ready=true; if(q&&q.play) K.yt.playVideo(); },onStateChange:ytState}}); }
+function ytState(e){
+  if(e.data===1 && !music.paused) songPause();
+  if(Date.now()<K.sup) return;
+  if(e.data===1) kSend({t:'play',time:K.yt.getCurrentTime()});
+  else if(e.data===2) kSend({t:'pause',time:K.yt.getCurrentTime()});
+}
+function openCurtains(){ const c=$('#cinema'); if(!c.classList.contains('open')){ c.classList.add('open'); blip(392,.6,'sine',.05,200); } $('#idle').style.display='none'; }
+function playYT(id,opts){ opts=opts||{}; openCurtains(); K.kind='yt'; K.cur=id; $('#spWrap').style.display='none'; $('#spWrap').innerHTML=''; $('#ytWrap').style.display='block';
+  if(opts.remote) K.sup=Date.now()+1500;
+  if(K.yt && K.ready){ if(opts.play===false) K.yt.cueVideoById({videoId:id,startSeconds:opts.time||0}); else K.yt.loadVideoById({videoId:id,startSeconds:opts.time||0}); }
+  else { K.queued={id,time:opts.time||0,play:opts.play!==false}; loadYTApi(); }
+  if(!opts.remote) kSend({t:'load',id,time:0,playing:true});
+  if(!music.paused && opts.play!==false) songPause(); }
+function playSpot(src,remote){ openCurtains(); K.kind='sp'; K.cur=src; if(K.yt&&K.ready) K.yt.pauseVideo(); $('#ytWrap').style.display='none';
+  $('#spWrap').innerHTML=`<iframe src="${src}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`; $('#spWrap').style.display='block';
+  if(!remote) kSend({t:'spot',src}); if(!music.paused) songPause(); }
+function playUrl(u,quiet){ const id=ytId(u); if(id){ playYT(id); $('#screen').scrollIntoView({behavior:'smooth',block:'center'}); return true; }
+  const sp=spotEmbed(u); if(sp){ playSpot(sp); $('#screen').scrollIntoView({behavior:'smooth',block:'center'}); return true; }
+  if(!quiet) toast('Это не похоже на ссылку YouTube или Spotify 🙈'); return false; }
+$('#kPlay').onclick=()=>{ ac(); playUrl($('#kUrl').value); };
+$('#kUrl').addEventListener('keydown',e=>{ if(e.key==='Enter') $('#kPlay').click(); });
+// reactions
+const REACTS=['💗','😂','😭','😱','🍿','😘'];
+$('#reacts').innerHTML=REACTS.map(r=>`<button data-r="${r}">${r}</button>`).join('');
+function showReact(r){ const s=document.createElement('span'); s.className='rf'; s.textContent=r; s.style.left=rand(10,80)+'%'; s.style.setProperty('--dx',rand(-40,40)+'px'); $('#screen').appendChild(s); setTimeout(()=>s.remove(),2600); }
+$('#reacts').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; showReact(b.dataset.r); kSend({t:'react',r:b.dataset.r}); blip(900,.1,'sine',.05,300); };
+function countdown(){ const c=$('#count'); let n=3; const step=()=>{ c.innerHTML=`<span>${n>0?n:'💗'}</span>`; blip(n>0?600:1000,.25,'sine',.08); if(n-->0) setTimeout(step,1000); else setTimeout(()=>c.innerHTML='',1000); }; step(); }
+$('#kCount').onclick=()=>{ ac(); countdown(); kSend({t:'count'}); if(!coopK()) toast('Отсчёт для двоих работает в комнате. Сначала создайте её 💞'); };
+// watch together (PeerJS)
+function coopK(){ return !!(K.conn&&K.conn.open); }
+function kSend(m){ if(coopK()) try{ K.conn.send(m); }catch(e){} }
+function loadPeerJs(){ return new Promise((res,rej)=>{ if(window.Peer) return res(); const s=document.createElement('script'); s.src='https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js'; s.onload=res; s.onerror=rej; document.head.appendChild(s); }); }
+const KOPTS={debug:0,config:{iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:global.stun.twilio.com:3478'}]}};
+function kClose(){ const c=K.conn,p=K.peer; K.conn=null; K.peer=null; try{c&&c.close();}catch(e){} try{p&&p.destroy();}catch(e){} }
+async function kHost(){ ac(); kStatus('Создаю комнату…'); try{ await loadPeerJs(); }catch(e){ kStatus('Не удалось подключиться к интернету 😢'); return; }
+  kClose(); const code=String(1000+Math.floor(Math.random()*9000)), peer=new Peer('akmerey-kino-'+code,KOPTS); K.peer=peer; K.host=true;
+  peer.on('open',()=>{ $('#kStatus').innerHTML=`Код комнаты: <span class="kcode">${code}</span><br>Открой этот сайт на втором телефоне, введи код и нажми «Войти».`; });
+  peer.on('connection',c=>{ if(coopK()){ c.on('open',()=>c.close()); return; } kSetup(c); });
+  peer.on('error',e=>{ if(e.type==='unavailable-id') return kHost(); kStatus('Ошибка сети: '+e.type); }); }
+async function kJoin(){ ac(); const code=$('#kCode').value.trim(); if(!/^\d{4}$/.test(code)){ kStatus('Код — это 4 цифры'); return; }
+  kStatus('Подключаюсь…'); try{ await loadPeerJs(); }catch(e){ kStatus('Не удалось подключиться к интернету 😢'); return; }
+  kClose(); const peer=new Peer(KOPTS); K.peer=peer; K.host=false;
+  peer.on('open',()=>{ kSetup(peer.connect('akmerey-kino-'+code,{reliable:true,serialization:'json'}));
+    setTimeout(()=>{ if(K.peer===peer && !coopK()) kStatus('Не получается соединиться. Проверь код или попробуйте другую сеть.'); },15000); });
+  peer.on('error',e=>kStatus(e.type==='peer-unavailable'?'Комната с таким кодом не найдена':'Ошибка сети: '+e.type)); }
+function kSetup(c){ K.conn=c;
+  c.on('open',()=>{ kStatus('💞 Вы в кинозале вместе! Включайте что-нибудь — у второго запустится то же самое.'); chime(); showReact('💗');
+    if(K.host && K.kind==='yt' && K.yt && K.ready){ const st=K.yt.getPlayerState(); kSend({t:'load',id:K.cur,time:K.yt.getCurrentTime(),playing:st===1}); }
+    else if(K.host && K.kind==='sp') kSend({t:'spot',src:K.cur}); });
+  c.on('data',kRx); c.on('close',()=>{ if(K.conn===c){ K.conn=null; kStatus('Связь потерялась. Можно создать комнату заново.'); } }); }
+function kRx(m){
+  if(m.t==='load') playYT(m.id,{remote:true,time:m.time,play:m.playing});
+  else if(m.t==='spot') playSpot(m.src,true);
+  else if(m.t==='react') showReact(m.r);
+  else if(m.t==='count') countdown();
+  else if(K.yt && K.ready){
+    if(m.t==='play'){ K.sup=Date.now()+1500; if(Math.abs(K.yt.getCurrentTime()-m.time)>1.2) K.yt.seekTo(m.time,true); K.yt.playVideo(); }
+    else if(m.t==='pause'){ K.sup=Date.now()+1500; K.yt.pauseVideo(); K.yt.seekTo(m.time,true); }
+    else if(m.t==='tick' && K.yt.getPlayerState()===1 && Math.abs(K.yt.getCurrentTime()-m.time)>2){ K.sup=Date.now()+1500; K.yt.seekTo(m.time,true); } } }
+setInterval(()=>{ if(K.host && coopK() && K.kind==='yt' && K.yt && K.ready && K.yt.getPlayerState()===1) kSend({t:'tick',time:K.yt.getCurrentTime()}); },4000);
+$('#kHost').onclick=kHost; $('#kJoin').onclick=kJoin; $('#kCode').addEventListener('keydown',e=>{ if(e.key==='Enter') kJoin(); });
+
+/* ---------- what to watch ---------- */
+const CARTOONS=[
+ ['Мой сосед Тоторо',1988,'🌳','#c9f0d4,#a8e0ff','Самый уютный мультик на свете. Лечит лучше чая.'],
+ ['Ходячий замок',2004,'🏰','#ffd9c7,#e6dcff','Волшебно, красиво и про любовь, которая сильнее любого проклятия.'],
+ ['Унесённые призраками',2001,'🐉','#ffe0a8,#ffc3d2','Сказка, после которой хочется обнять кого-то родного.'],
+ ['Рапунцель: Запутанная история',2010,'🏮','#ffe7a8,#e6dcff','Ради одной сцены с фонариками. Ты поймёшь, о какой.'],
+ ['Вверх',2009,'🎈','#c9e6ff,#ffd0dc','Первые десять минут — про настоящую любовь. Платочки держи рядом.'],
+ ['Рататуй',2007,'🐭','#ffd9c7,#fff1b8','Про маленького повара с большой мечтой. Захочется вкусного.'],
+ ['Тайна Коко',2017,'🎸','#ffc3d2,#ffd9a8','Музыка, семья и самые красивые краски.'],
+ ['Зверополис',2016,'🦊','#c9f0d4,#ffd9c7','Смешной и умный. Ленивец в отделе регистрации — это я по утрам.'],
+ ['Головоломка',2015,'🧠','#e6dcff,#c9e6ff','Про то, что грустить — тоже нормально. Особенно когда болеешь.'],
+ ['Как приручить дракона',2010,'🐲','#c9e6ff,#c9f0d4','Беззубик — самый милый дракон. Почти как ты, когда чихаешь.'],
+ ['Шрэк',2001,'🧅','#d8f5b8,#fff1b8','Классика. Любовь бывает зелёной, и это прекрасно.'],
+ ['Энканто',2021,'🦋','#ffd0dc,#d8f5b8','Яркий, музыкальный, про семью и волшебство.']];
+const FILMS=[
+ ['1+1',2011,'🤝','#e6dcff,#ffd9c7','Самая тёплая история про дружбу. Смеяться будешь точно.'],
+ ['Амели',2001,'🍮','#ffc3a8,#d8f5b8','Про девушку, которая делала мир добрее маленькими чудесами.'],
+ ['Ноттинг Хилл',1999,'📚','#c9e6ff,#ffd0dc','Книжный магазин, кинозвезда и очень неловкая любовь.'],
+ ['Дневник памяти',2004,'🚣','#c9e6ff,#c9f0d4','Если захочется поплакать красиво. Я обниму после.'],
+ ['Отпуск по обмену',2006,'🏡','#fff1b8,#ffd0dc','Рождественская, уютная, под плед и какао.'],
+ ['Предложение',2009,'💍','#ffd0dc,#ffe7a8','Лёгкая комедия, чтобы просто смеяться.'],
+ ['Гордость и предубеждение',2005,'🌾','#d8f5b8,#e6dcff','Туман, поля и самое красивое признание в кино.'],
+ ['Ла-Ла Ленд',2016,'🎹','#e6dcff,#ffc3d2','Музыка, танцы и закаты. Смотреть с наушниками.'],
+ ['Бойфренд из будущего',2013,'⏳','#ffe7a8,#c9e6ff','Про то, как ценить обычные дни. Мой любимый вид кино.'],
+ ['Паддингтон',2014,'🧸','#ffc3a8,#c9e6ff','Медвежонок, мармелад и добро. Идеально, когда болеешь.'],
+ ['Чудо',2017,'🚀','#c9e6ff,#ffd0dc','Про доброту. После него хочется быть лучше.'],
+ ['Маленькие женщины',2019,'✍️','#ffe0c9,#e6dcff','Сёстры, мечты и очень тёплая зима.']];
+let seen=store('seen')||[], mvList='cartoons';
+const enc=encodeURIComponent;
+function drawMovies(){
+  const box=$('#movies'), isPods=mvList==='pods';
+  box.style.display=isPods?'none':'grid'; $('#mvPick').style.display=isPods?'none':'grid'; $('#podsBox').style.display=isPods?'block':'none';
+  if(isPods){ drawPods(); return; }
+  const L=mvList==='films'?FILMS:CARTOONS;
+  box.innerHTML=L.map(m=>{ const [a,b]=m[3].split(','); const s=seen.includes(m[0]);
+    return `<div class="mv card tilt ${s?'isSeen':''}"><div class="cov" style="background:linear-gradient(135deg,${a},${b})"><span>${m[2]}</span><div class="yr">${m[1]}</div><div class="seen">посмотрели ✓</div></div>
+      <div class="bd"><h4>${m[0]}</h4><p>${m[4]}</p><div class="acts">
+        <a href="https://www.youtube.com/results?search_query=${enc(m[0]+' '+m[1]+' трейлер')}" target="_blank" rel="noopener">Трейлер ↗</a>
+        <a href="https://www.kinopoisk.ru/index.php?kp_query=${enc(m[0])}" target="_blank" rel="noopener">Где смотреть ↗</a>
+        <button data-seen="${m[0]}">${s?'↺':'✓'}</button></div></div></div>`; }).join('');
+  if(matchMedia('(hover:hover)').matches) $$('#movies .tilt').forEach(el=>{
+    el.addEventListener('pointermove',e=>{ const r=el.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5; el.style.transform=`perspective(700px) rotateY(${x*12}deg) rotateX(${-y*12}deg)`; });
+    el.addEventListener('pointerleave',()=>el.style.transform=''); });
+}
+$('#movies').addEventListener('click',e=>{ const b=e.target.closest('[data-seen]'); if(!b) return; const n=b.dataset.seen;
+  if(seen.includes(n)) seen=seen.filter(x=>x!==n); else { seen.push(n); toast('Ещё один фильм вместе ✓💗'); blip(880,.2,'sine',.06); } store('seen',seen); drawMovies(); });
+$('#mvTabs').addEventListener('click',e=>{ const b=e.target.closest('.tab'); if(!b) return; mvList=b.dataset.l; $$('#mvTabs .tab').forEach(t=>t.classList.toggle('on',t===b)); drawMovies(); });
+$('#pickBtn').onclick=()=>{ ac(); const L=(mvList==='films'?FILMS:CARTOONS); const pool=L.filter(m=>!seen.includes(m[0])); const P=pool.length?pool:L; const card=$('#pickCard'); let i=0;
+  const spin=()=>{ card.classList.add('flip'); setTimeout(()=>{ const m=pick(P); card.textContent=m[2]+' '+m[0]; card.classList.remove('flip'); blip(500+i*40,.06,'triangle',.04);
+    if(++i<14) setTimeout(spin,60+i*14); else { card.innerHTML=`${m[2]} ${m[0]}<br><small style="font-size:20px">решено! смотрим сегодня 🍿</small>`; chime(); } },120); };
+  spin(); };
+// podcasts
+let pods=store('pods')||[];
+function drawPods(){ const box=$('#pods');
+  if(!pods.length){ box.innerHTML='<div class="empty">Тут пока пусто. Добавь первый любимый подкаст 🎧</div>'; return; }
+  box.innerHTML=pods.map((p,i)=>{ const yt=ytId(p.url), sp=spotEmbed(p.url);
+    return `<div class="pod card"><div class="ic">${yt?'▶️':sp?'🟢':'🎧'}</div><div class="nm"><b>${p.name.replace(/</g,'&lt;')}</b><small>${yt?'YouTube':sp?'Spotify':'ссылка'}</small></div>
+      ${yt||sp?`<button data-play="${i}">Слушать здесь</button>`:`<a href="${encodeURI(p.url)}" target="_blank" rel="noopener">Открыть ↗</a>`}<button data-del="${i}" title="Удалить">×</button></div>`; }).join(''); }
+$('#pAdd').onclick=()=>{ let url=$('#pUrl').value.trim(), name=$('#pName').value.trim();
+  if(!/^https?:\/\//i.test(url)){ toast('Нужна ссылка, начинается с https://'); return; }
+  pods.unshift({name:name||'Любимый подкаст',url}); store('pods',pods); $('#pUrl').value=''; $('#pName').value=''; drawPods(); toast('Добавлено 🎧'); };
+$('#pods').addEventListener('click',e=>{ const p=e.target.closest('[data-play]'), d=e.target.closest('[data-del]');
+  if(p) playUrl(pods[+p.dataset.play].url); if(d){ pods.splice(+d.dataset.del,1); store('pods',pods); drawPods(); } });
+drawMovies();
 
 /* ---------- confetti hearts ---------- */
 const cf=$('#confetti'), cx=cf.getContext('2d'); let cParts=[], cOn=false;
